@@ -1,8 +1,6 @@
-package main
+package idgenerator
 
-import (
-	. "math/rand"
-)
+import "math/rand"
 
 type IDGenerator interface {
 	GenerateID() int
@@ -35,5 +33,5 @@ func NewRandomIDGenerator(module int) *RandomIDGenerator {
 }
 
 func (generator *RandomIDGenerator) GenerateID() int {
-	return Intn(generator.Module)
+	return rand.Intn(generator.Module)
 }

@@ -1,4 +1,4 @@
-package main
+package bookstruct
 
 type Book struct {
 	ID     int
