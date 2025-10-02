@@ -3,15 +3,19 @@ package library
 import (
 	bookstruct "first_homework/go/book"
 	idgenerator "first_homework/go/id"
-	storage "first_homework/go/storage"
 )
 
+type Storage interface {
+	Add(book bookstruct.Book) int
+	GetByTitle(title string) (bookstruct.Book, bool)
+}
+
 type Library struct {
-	storage storage.Storage
+	storage Storage
 	genID   idgenerator.IDGenerator
 }
 
-func NewLibrary(storage storage.Storage, generator idgenerator.IDGenerator) *Library {
+func NewLibrary(storage Storage, generator idgenerator.IDGenerator) *Library {
 	return &Library{
 		storage: storage,
 		genID:   generator,
